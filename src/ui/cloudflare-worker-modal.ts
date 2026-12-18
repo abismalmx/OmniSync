@@ -429,8 +429,8 @@ export class CloudflareWorkerModal extends Modal {
       return;
     }
 
-    let httpOrigin = '';
-    let wsOrigin = '';
+    let httpOrigin: string;
+    let wsOrigin: string;
     try {
       const endpoints = this.resolveWorkerEndpoints(raw);
       httpOrigin = endpoints.httpUrl;
@@ -600,7 +600,7 @@ export class CloudflareWorkerModal extends Modal {
     if (!this.blossomStatusBoxEl) return false;
     this.blossomStatusBoxEl.empty();
 
-    let normalizedUrl = '';
+    let normalizedUrl: string;
     try {
       normalizedUrl = BlossomClient.normalizeServerUrl(this.workerUrl);
     } catch {
@@ -664,9 +664,9 @@ export class CloudflareWorkerModal extends Modal {
       return;
     }
 
-    let httpUrl = '';
-    let wsUrl = '';
-    let host = '';
+    let httpUrl: string;
+    let wsUrl: string;
+    let host: string;
     try {
       ({ host, httpUrl, wsUrl } = this.resolveWorkerEndpoints(raw));
     } catch {
@@ -698,7 +698,7 @@ export class CloudflareWorkerModal extends Modal {
   }
 
   private async saveAndActivateBlossomOnly(): Promise<void> {
-    let normalizedUrl = '';
+    let normalizedUrl: string;
     try {
       normalizedUrl = BlossomClient.normalizeServerUrl(this.workerUrl);
     } catch {
