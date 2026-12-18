@@ -260,7 +260,7 @@ async function verifyNip98(authHeader, ctx) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(serialized)));
   if (bytesToHex(digest) !== event.id) return fail('El id del evento no coincide con su contenido');
 
-  let validSig = false;
+  let validSig;
   try {
     validSig = schnorr.verify(hexToBytes(event.sig), hexToBytes(event.id), hexToBytes(event.pubkey));
   } catch {

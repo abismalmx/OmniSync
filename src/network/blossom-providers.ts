@@ -131,7 +131,7 @@ export function detectBlossomProvider(rawUrl: string): BlossomProviderInfo {
     return PROVIDERS.custom;
   }
 
-  let hostname = '';
+  let hostname: string;
   let port = '';
 
   try {
