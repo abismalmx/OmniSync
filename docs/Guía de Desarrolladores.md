@@ -465,8 +465,8 @@ Debe (1) vivir en `src/network/`, (2) validar cada mensaje entrante mediante `sr
 
 `.github/workflows/ci.yml` corre en cada push y pull request (Node 22.x): `npm ci` → typecheck → lint → build → `npm test` → `npm run package:stable`, más un trabajo de CodeQL.
 
-- Las acciones de terceros están **fijadas por SHA de commit**, con la versión en un comentario al final (`# v4`). Para actualizar una, resuelve la etiqueta nueva a su commit (`git ls-remote https://github.com/<propietario>/<repo>.git refs/tags/<etiqueta>`) y reemplaza el SHA; Dependabot puede abrir estas actualizaciones.
-- `.github/dependabot.yml` revisa npm y GitHub Actions cada semana, agrupa las actualizaciones y usa un **cooldown de 7 días**, para que una versión recién publicada (posiblemente maliciosa) no se proponga de inmediato.
+- Las acciones de terceros están **fijadas por SHA de commit**, con la versión en un comentario al final (`# v4`). Para actualizar una, resuelve la etiqueta nueva a su commit (`git ls-remote https://github.com/<propietario>/<repo>.git refs/tags/<etiqueta>`) y reemplaza el SHA; Renovate abre estas actualizaciones.
+- `renovate.json` revisa npm y GitHub Actions cada semana (lunes antes de las 06:00), agrupa las actualizaciones menores/parche de dependencias y acciones, y aplica una **edad mínima de publicación de 3 días** (`minimumReleaseAge`), para que una versión recién publicada (posiblemente maliciosa) no se proponga de inmediato. Las alertas de vulnerabilidad omiten la espera. Dependabot se conserva solo para **alertas de seguridad**, no para pull requests de actualización.
 - `npm run audit` ejecuta typecheck, lint y los escaneos de dependencias/secretos/estático (`audit:deps` osv-scanner, `audit:secrets` gitleaks, `audit:static` semgrep) si esas herramientas están instaladas.
 
 ---
@@ -1850,7 +1850,7 @@ OmniSync/
 
 ### O.5 El mirror `Github/`
 
-`Github/` es un **espejo** del repositorio público: contiene `src/`, `tests/`, `scripts/`, `package.json`, `manifest.json`, `styles.css`, la CI (`.github/workflows/ci.yml` y `dependabot.yml`), `README.md`/`README.es.md` y `docs/`.
+`Github/` es un **espejo** del repositorio público: contiene `src/`, `tests/`, `scripts/`, `package.json`, `manifest.json`, `styles.css`, la CI (`.github/workflows/ci.yml`, `.github/workflows/osv-scanner.yml` y `renovate.json`), `README.md`/`README.es.md` y `docs/`.
 
 `npm run sync:github` sincroniza el código fuente con `rsync --delete`. **No** toca `README*`, `SECURITY*`, `CHANGELOG*`, `docs/`, `LICENSE` ni `assets/`, porque esos son curados a mano.
 
