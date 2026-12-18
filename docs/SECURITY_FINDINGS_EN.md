@@ -273,7 +273,7 @@ Scoped audit of the dual-path sync (relay + P2P) code. Regression: `npm run test
 
 | ID | Sev. | Description | Status |
 |---|---|---|---|
-| L-01 | Low | CI used GitHub Actions by mutable tag and Dependabot had no cooldown (supply-chain hardening). | Fixed: actions pinned to commit SHAs; 7-day Dependabot cooldown |
+| L-01 | Low | CI used GitHub Actions by mutable tag and Dependabot had no cooldown (supply-chain hardening). | Fixed: actions pinned to commit SHAs; Renovate with a 3-day minimum release age and Dependabot alerts only |
 | B-08 | High for all-in-one users | A Worker deployed with an older template had no mailbox: P2P signaling worked but notes were never stored, so nothing arrived while the other device was off. The failure was silent. | Fixed: the plugin detects it at startup and in the Cloudflare wizard and asks to redeploy; the current template deploys the mailbox. Verified on real Workers |
 | W-03 | Low | The “Tidy attachments” setting interpolated the attachments path into a CSS selector: a path containing line breaks (for example coming from `.obsidian` synced by an authenticated device) could inject CSS rules; it also hid any attachments folder the user had chosen and an “Adjuntos” folder containing notes. | Fixed: the CSS is constant, only the own “Adjuntos” folder is hidden, and only when it contains no notes. Test `test:attachment-tidy` |
 | W-04 | Informational | The R2 lifecycle rule (10 days) applies to the whole bucket: if someone reuses a bucket named `omnisync-blossom` that holds other files, they would be deleted. | Documented: the wizard warns that the bucket must be dedicated to OmniSync |
