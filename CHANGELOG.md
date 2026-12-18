@@ -5,6 +5,21 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 ---
 
+## [1.0.6] — 2026-12-18
+
+### Seguridad
+
+- Corregidas las vulnerabilidades de dependencias: `cross-spawn` 7.1.2, `minimatch` 11.0.12, `semver` 7.8.6 y `ws` 8.23.4 (incluidas alertas altas en `cross-spawn` y `ws`). El escaneo OSV queda limpio y sin alertas abiertas de Dependabot.
+
+### Cambiado
+
+- Dependencias actualizadas: `esbuild` 0.28.2, `eslint` 10.17.0 con `@eslint/js` 10.0.1, `eslint-plugin-security` 4.2.1, `tslib` 2.9.1, `typescript-eslint` 8.76.0, `nostr-tools` 2.26.1 y `obsidian` 1.16.0; `@codemirror/view` se mantiene en 6.43.13 por compatibilidad exacta con Obsidian.
+- GitHub Actions actualizadas: `actions/checkout` v7.0.1, `actions/setup-node` v7.1.0 y `github/codeql-action` v4.39.1, manteniendo el pin por SHA.
+- Automatización de dependencias: Renovate configurado para abrir actualizaciones agrupadas, Dependabot limitado a alertas de seguridad y workflow OSV-Scanner añadido con permisos mínimos.
+- Ajustes menores de código y pruebas para las nuevas reglas de ESLint 10; plantillas embebidas del Worker de Cloudflare y artefacto de distribución estable regenerados.
+
+---
+
 ## [1.0.5] — 2026-11-01
 
 ### Corregido
