@@ -467,8 +467,8 @@ It must (1) live in `src/network/`, (2) validate every inbound message through `
 
 `.github/workflows/ci.yml` runs on every push and pull request (Node 22.x): `npm ci` → typecheck → lint → build → `npm test` → `npm run package:stable`, plus a CodeQL job.
 
-- Third-party actions are **pinned to a commit SHA**, with the version in a trailing comment (`# v4`). To update one, resolve the new tag to its commit (`git ls-remote https://github.com/<owner>/<repo>.git refs/tags/<tag>`) and replace the SHA; Dependabot can open these updates.
-- `.github/dependabot.yml` checks npm and GitHub Actions weekly, groups updates, and uses a **7-day cooldown** so a freshly published (possibly malicious) version is not proposed immediately.
+- Third-party actions are **pinned to a commit SHA**, with the version in a trailing comment (`# v4`). To update one, resolve the new tag to its commit (`git ls-remote https://github.com/<owner>/<repo>.git refs/tags/<tag>`) and replace the SHA; Renovate opens these updates.
+- `renovate.json` checks npm and GitHub Actions weekly (Monday before 06:00), groups minor/patch dependency and action updates, and enforces a **3-day minimum release age** (`minimumReleaseAge`) so a freshly published (possibly malicious) version is not proposed immediately. Vulnerability alerts bypass the wait. Dependabot is kept for **security alerts only**, not for update pull requests.
 - `npm run audit` runs typecheck, lint and the dependency/secret/static scans (`audit:deps` osv-scanner, `audit:secrets` gitleaks, `audit:static` semgrep) if those tools are installed.
 
 ---
@@ -1673,7 +1673,7 @@ OmniSync/
 
 ### O.5 The `Github/` mirror
 
-`Github/` is a **mirror** of the public repository: it holds `src/`, `tests/`, `scripts/`, `package.json`, `manifest.json`, `styles.css`, the CI (`.github/workflows/ci.yml` and `dependabot.yml`), `README.md`/`README.es.md` and `docs/`.
+`Github/` is a **mirror** of the public repository: it holds `src/`, `tests/`, `scripts/`, `package.json`, `manifest.json`, `styles.css`, the CI (`.github/workflows/ci.yml`, `.github/workflows/osv-scanner.yml` and `renovate.json`), `README.md`/`README.es.md` and `docs/`.
 
 `npm run sync:github` syncs the source tree with `rsync --delete`. It does **not** touch `README*`, `SECURITY*`, `CHANGELOG*`, `docs/`, `LICENSE` or `assets/`, because those are curated by hand.
 
