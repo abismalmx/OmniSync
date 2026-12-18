@@ -119,7 +119,7 @@ export class BaseSnapshotStore {
   public async getBase(path: string): Promise<BaseSnapshot | null> {
     await this.init();
 
-    let stored: BaseSnapshot | null = null;
+    let stored: BaseSnapshot | null;
     if (this.isMemoryMode || !this.db) {
       stored = this.memoryFallback.get(path) ?? null;
     } else {

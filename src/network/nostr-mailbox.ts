@@ -547,7 +547,7 @@ export class NostrMailbox {
       while (end < text.length) {
         const first = text.charCodeAt(end);
         let codeUnits = 1;
-        let codePointBytes = 1;
+        let codePointBytes: number;
 
         if (first >= 0xd800 && first <= 0xdbff && end + 1 < text.length) {
           const second = text.charCodeAt(end + 1);

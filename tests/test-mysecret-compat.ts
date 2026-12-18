@@ -116,7 +116,7 @@ ${MYSECRET_ARMORED_END}
     },
   };
 
-  let mockRawWritten = '';
+  let mockRawWritten: string | undefined;
 
   // Test 5: Descifrado exitoso con MySecretCompat
   const decrypted = await MySecretCompat.decryptArmored(mockApp, generatedArmored, testPath);
