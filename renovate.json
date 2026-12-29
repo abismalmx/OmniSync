@@ -9,16 +9,6 @@
     "before 6am on monday"
   ],
   "minimumReleaseAge": "3 days",
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "labels": [
-      "security"
-    ],
-    "schedule": [
-      "at any time"
-    ],
-    "minimumReleaseAge": null
-  },
   "osvVulnerabilityAlerts": true,
   "prConcurrentLimit": 5,
   "packageRules": [
