@@ -466,7 +466,7 @@ Debe (1) vivir en `src/network/`, (2) validar cada mensaje entrante mediante `sr
 `.github/workflows/ci.yml` corre en cada push y pull request (Node 22.x): `npm ci` → typecheck → lint → build → `npm test` → `npm run package:stable`, más un trabajo de CodeQL.
 
 - Las acciones de terceros están **fijadas por SHA de commit**, con la versión en un comentario al final (`# v4`). Para actualizar una, resuelve la etiqueta nueva a su commit (`git ls-remote https://github.com/<propietario>/<repo>.git refs/tags/<etiqueta>`) y reemplaza el SHA; Renovate abre estas actualizaciones.
-- `renovate.json` revisa npm y GitHub Actions cada semana (lunes antes de las 06:00), agrupa las actualizaciones menores/parche de dependencias y acciones, y aplica una **edad mínima de publicación de 3 días** (`minimumReleaseAge`), para que una versión recién publicada (posiblemente maliciosa) no se proponga de inmediato. Las alertas de vulnerabilidad omiten la espera. Dependabot se conserva solo para **alertas de seguridad**, no para pull requests de actualización.
+- `renovate.json` revisa npm y GitHub Actions cada semana (lunes antes de las 06:00), agrupa las actualizaciones menores/parche de dependencias y acciones, y aplica una **edad mínima de publicación de 3 días** (`minimumReleaseAge`), para que una versión recién publicada (posiblemente maliciosa) no se proponga de inmediato. Las actualizaciones de vulnerabilidad de Renovate omiten la espera.
 - `npm run audit` ejecuta typecheck, lint y los escaneos de dependencias/secretos/estático (`audit:deps` osv-scanner, `audit:secrets` gitleaks, `audit:static` semgrep) si esas herramientas están instaladas.
 
 ---
